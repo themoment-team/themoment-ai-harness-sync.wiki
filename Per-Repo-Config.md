@@ -52,7 +52,6 @@ include:
 | ID | 경로 |
 |----|------|
 | `claude/skills/api-design` | `.claude/skills/api-design/` |
-| `claude/skills/code-review` | `.claude/skills/code-review/` |
 | `claude/skills/git-commit` | `.claude/skills/git-commit/` |
 | `claude/skills/kotest-guide` | `.claude/skills/kotest-guide/` |
 | `claude/skills/kotlin-spring-arch` | `.claude/skills/kotlin-spring-arch/` |
@@ -76,7 +75,6 @@ include:
 | ID | 경로 |
 |----|------|
 | `codex/skills/api-design` | `.agents/skills/api-design/` |
-| `codex/skills/code-review` | `.agents/skills/code-review/` |
 | `codex/skills/git-commit` | `.agents/skills/git-commit/` |
 | `codex/skills/kotest-guide` | `.agents/skills/kotest-guide/` |
 | `codex/skills/kotlin-spring-arch` | `.agents/skills/kotlin-spring-arch/` |
