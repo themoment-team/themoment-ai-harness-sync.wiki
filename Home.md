@@ -1,4 +1,3 @@
-Welcome to the themoment-ai-harness-sync wiki!
 # ai-harness Wiki
 
 AI 도구 하네스 설정 파일의 작성·기여·운영 컨벤션을 정리합니다.
