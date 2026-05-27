@@ -94,6 +94,10 @@ base_branch: main              # PR이 향할 기본 브랜치
 | `claude/hooks/spotless` | `.claude/hooks/modules/spotless/` | `.java/.kt/.groovy` 저장 시 `./gradlew spotlessApply` 실행 |
 | `claude/hooks/ts-check` | `.claude/hooks/modules/ts-check/` | `.ts/.tsx` 저장 시 `tsc --noEmit` 실행 (`tsconfig.json` 감지) |
 | `claude/hooks/prettier` | `.claude/hooks/modules/prettier/` | JS/TS/CSS/HTML 등 저장 시 `prettier --write` 실행 (prettier 설정 감지) |
+| `claude/hooks/secret-guard` | `.claude/hooks/modules/secret-guard/` | 파일 저장 전 API 키·시크릿 패턴 감지 시 차단 |
+| `claude/hooks/jest` | `.claude/hooks/modules/jest/` | JS/TS 파일 저장 시 `jest --findRelatedTests` 실행 (jest 설정 감지) |
+| `claude/hooks/vitest` | `.claude/hooks/modules/vitest/` | JS/TS 파일 저장 시 `vitest run` 실행 (vitest 설정 감지) |
+| `claude/hooks/ruff` | `.claude/hooks/modules/ruff/` | `.py` 저장 시 `ruff format` + `ruff check --fix` 실행 |
 
 ### codex 그룹 (스킬 · 설정)
 
@@ -127,6 +131,10 @@ base_branch: main              # PR이 향할 기본 브랜치
 | `codex/hooks/spotless` | `.codex/hooks/modules/spotless/` | `.java/.kt/.groovy` 저장 시 `./gradlew spotlessApply` 실행 |
 | `codex/hooks/ts-check` | `.codex/hooks/modules/ts-check/` | `.ts/.tsx` 저장 시 `tsc --noEmit` 실행 (`tsconfig.json` 감지) |
 | `codex/hooks/prettier` | `.codex/hooks/modules/prettier/` | JS/TS/CSS/HTML 등 저장 시 `prettier --write` 실행 (prettier 설정 감지) |
+| `codex/hooks/secret-guard` | `.codex/hooks/modules/secret-guard/` | 파일 저장 전 API 키·시크릿 패턴 감지 시 차단 |
+| `codex/hooks/jest` | `.codex/hooks/modules/jest/` | JS/TS 파일 저장 시 `jest --findRelatedTests` 실행 (jest 설정 감지) |
+| `codex/hooks/vitest` | `.codex/hooks/modules/vitest/` | JS/TS 파일 저장 시 `vitest run` 실행 (vitest 설정 감지) |
+| `codex/hooks/ruff` | `.codex/hooks/modules/ruff/` | `.py` 저장 시 `ruff format` + `ruff check --fix` 실행 |
 
 ### gemini 그룹
 
