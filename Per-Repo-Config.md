@@ -87,8 +87,13 @@ base_branch: main              # PR이 향할 기본 브랜치
 | `claude/settings` | `.claude/settings.json` | Claude 전역 설정 (훅 등록 포함) |
 | `claude/hooks/logging` | `.claude/hooks/modules/logging/` | 모든 도구 호출을 파일로 기록 |
 | `claude/hooks/command-guard` | `.claude/hooks/modules/command-guard/` | 위험한 명령어 실행 차단 |
-| `claude/hooks/ktlint` | `.claude/hooks/modules/ktlint/` | `.kt` 파일 저장 시 ktlintFormat 자동 실행 |
+| `claude/hooks/ktlint` | `.claude/hooks/modules/ktlint/` | `.kt` 저장 시 `ktlintFormat` 자동 실행 |
 | `claude/hooks/kotest` | `.claude/hooks/modules/kotest/` | `*ServiceImpl.kt` 저장 시 관련 테스트 자동 실행 |
+| `claude/hooks/biome` | `.claude/hooks/modules/biome/` | JS/TS 파일 저장 시 `biome check --write` 실행 (`biome.json` 감지) |
+| `claude/hooks/eslint` | `.claude/hooks/modules/eslint/` | JS/TS 파일 저장 시 `eslint --fix` 실행 (eslint 설정 감지) |
+| `claude/hooks/spotless` | `.claude/hooks/modules/spotless/` | `.java/.kt/.groovy` 저장 시 `./gradlew spotlessApply` 실행 |
+| `claude/hooks/ts-check` | `.claude/hooks/modules/ts-check/` | `.ts/.tsx` 저장 시 `tsc --noEmit` 실행 (`tsconfig.json` 감지) |
+| `claude/hooks/prettier` | `.claude/hooks/modules/prettier/` | JS/TS/CSS/HTML 등 저장 시 `prettier --write` 실행 (prettier 설정 감지) |
 
 ### codex 그룹 (스킬 · 설정)
 
@@ -115,8 +120,13 @@ base_branch: main              # PR이 향할 기본 브랜치
 | `codex/hooks-json` | `.codex/hooks.json` | Codex 훅 등록 설정 |
 | `codex/hooks/logging` | `.codex/hooks/modules/logging/` | 모든 도구 호출을 파일로 기록 |
 | `codex/hooks/command-guard` | `.codex/hooks/modules/command-guard/` | 위험한 명령어 실행 차단 |
-| `codex/hooks/ktlint` | `.codex/hooks/modules/ktlint/` | `.kt` 파일 저장 시 ktlintFormat 자동 실행 |
+| `codex/hooks/ktlint` | `.codex/hooks/modules/ktlint/` | `.kt` 저장 시 `ktlintFormat` 자동 실행 |
 | `codex/hooks/kotest` | `.codex/hooks/modules/kotest/` | `*ServiceImpl.kt` 저장 시 관련 테스트 자동 실행 |
+| `codex/hooks/biome` | `.codex/hooks/modules/biome/` | JS/TS 파일 저장 시 `biome check --write` 실행 (`biome.json` 감지) |
+| `codex/hooks/eslint` | `.codex/hooks/modules/eslint/` | JS/TS 파일 저장 시 `eslint --fix` 실행 (eslint 설정 감지) |
+| `codex/hooks/spotless` | `.codex/hooks/modules/spotless/` | `.java/.kt/.groovy` 저장 시 `./gradlew spotlessApply` 실행 |
+| `codex/hooks/ts-check` | `.codex/hooks/modules/ts-check/` | `.ts/.tsx` 저장 시 `tsc --noEmit` 실행 (`tsconfig.json` 감지) |
+| `codex/hooks/prettier` | `.codex/hooks/modules/prettier/` | JS/TS/CSS/HTML 등 저장 시 `prettier --write` 실행 (prettier 설정 감지) |
 
 ### gemini 그룹
 
