@@ -4,7 +4,8 @@
 
 ## 기본 동작
 
-`.harness/sync.yml`이 없으면 기본 그룹(`claude`, `codex`, `gemini`)이 모두 동기화됩니다.
+`.harness/sync.yml`이 없으면 기본 그룹(`claude`, `codex`, `gemini`)이 모두 동기화됩니다.  
+훅 관련 항목은 기본 그룹에 포함되지 않으며 **항상 명시적으로 `include`에 추가**해야 합니다.
 
 ## 설정 파일 위치
 
@@ -19,7 +20,7 @@ your-repo/
 ```yaml
 # 포함할 그룹 (생략하면 기본값 적용)
 groups:
-  - claude    # Claude Code 스킬·에이전트·훅
+  - claude    # Claude Code 스킬·에이전트
   - codex     # Codex/Agents CLI 스킬·설정
   - gemini    # Gemini CLI 설정
   # - copilot # Copilot instructions
@@ -34,20 +35,26 @@ exclude:
 # 선택한 그룹에 없어도 강제 포함할 항목
 include:
   - copilot/instructions
+
+# 동기화 PR 설정 (생략하면 기본값 적용)
+branch_prefix: harness-sync/   # PR 브랜치 프리픽스 (슬래시 포함하여 명시)
+base_branch: main              # PR이 향할 기본 브랜치
 ```
 
 ## 사용 가능한 그룹
 
 | 그룹 | 동기화되는 경로 |
 |------|---------------|
-| `claude` | `.claude/skills/`, `.claude/agents/`, `.claude/hooks/` |
-| `codex` | `.agents/skills/`, `.codex/` |
+| `claude` | `.claude/skills/`, `.claude/agents/` |
+| `codex` | `.agents/skills/`, `.codex/config.toml` |
 | `gemini` | `.gemini/` |
 | `copilot` | `.github/copilot-instructions.md` |
 
+> **참고**: 훅(hooks) 관련 항목은 어느 그룹에도 기본 포함되지 않습니다. `include`로 명시해야 합니다.
+
 ## 사용 가능한 항목 ID
 
-### claude 그룹
+### claude 그룹 (스킬 · 에이전트)
 
 | ID | 경로 |
 |----|------|
@@ -68,9 +75,22 @@ include:
 | `claude/agents/prompt-polisher` | `.claude/agents/prompt-polisher.md` |
 | `claude/agents/test-fixer` | `.claude/agents/test-fixer.md` |
 | `claude/agents/web-researcher` | `.claude/agents/web-researcher.md` |
-| `claude/hooks` | `.claude/hooks/` |
 
-### codex 그룹
+### claude 훅 모듈 (opt-in 전용)
+
+훅은 **디스패처 + 원하는 모듈** 조합으로 구성합니다.  
+`claude/settings`는 훅 모듈이 하나라도 포함되면 자동으로 훅이 등록된 `settings.json`을 배포합니다.
+
+| ID | 경로 | 설명 |
+|----|------|------|
+| `claude/hooks/dispatcher` | `.claude/hooks/` | 훅 진입점 (모듈 사용 시 필수) |
+| `claude/settings` | `.claude/settings.json` | Claude 전역 설정 (훅 등록 포함) |
+| `claude/hooks/logging` | `.claude/hooks/modules/logging/` | 모든 도구 호출을 파일로 기록 |
+| `claude/hooks/command-guard` | `.claude/hooks/modules/command-guard/` | 위험한 명령어 실행 차단 |
+| `claude/hooks/ktlint` | `.claude/hooks/modules/ktlint/` | `.kt` 파일 저장 시 ktlintFormat 자동 실행 |
+| `claude/hooks/kotest` | `.claude/hooks/modules/kotest/` | `*ServiceImpl.kt` 저장 시 관련 테스트 자동 실행 |
+
+### codex 그룹 (스킬 · 설정)
 
 | ID | 경로 |
 |----|------|
@@ -86,8 +106,17 @@ include:
 | `codex/skills/test` | `.agents/skills/test/` |
 | `codex/skills/write-pr` | `.agents/skills/write-pr/` |
 | `codex/config` | `.codex/config.toml` |
-| `codex/hooks` | `.codex/hooks/` |
-| `codex/hooks-json` | `.codex/hooks.json` |
+
+### codex 훅 모듈 (opt-in 전용)
+
+| ID | 경로 | 설명 |
+|----|------|------|
+| `codex/hooks/dispatcher` | `.codex/hooks/` | 훅 진입점 (모듈 사용 시 필수) |
+| `codex/hooks-json` | `.codex/hooks.json` | Codex 훅 등록 설정 |
+| `codex/hooks/logging` | `.codex/hooks/modules/logging/` | 모든 도구 호출을 파일로 기록 |
+| `codex/hooks/command-guard` | `.codex/hooks/modules/command-guard/` | 위험한 명령어 실행 차단 |
+| `codex/hooks/ktlint` | `.codex/hooks/modules/ktlint/` | `.kt` 파일 저장 시 ktlintFormat 자동 실행 |
+| `codex/hooks/kotest` | `.codex/hooks/modules/kotest/` | `*ServiceImpl.kt` 저장 시 관련 테스트 자동 실행 |
 
 ### gemini 그룹
 
@@ -101,6 +130,30 @@ include:
 | ID | 경로 |
 |----|------|
 | `copilot/instructions` | `.github/copilot-instructions.md` |
+
+## 훅 모듈 조합 방법
+
+훅은 디스패처가 `modules/` 디렉터리를 런타임에 스캔하는 방식으로 동작합니다.  
+모듈을 추가하면 디스패처가 자동으로 감지하므로 `settings.json`을 수정할 필요가 없습니다.
+
+```yaml
+include:
+  # Claude 훅
+  - claude/hooks/dispatcher   # 필수 — 없으면 모듈이 실행되지 않음
+  - claude/settings           # 필수 — settings.json에 dispatcher 등록
+  - claude/hooks/logging      # 선택
+  - claude/hooks/command-guard  # 선택
+  - claude/hooks/ktlint       # Kotlin 프로젝트 전용
+  - claude/hooks/kotest       # Kotlin 프로젝트 전용
+
+  # Codex 훅
+  - codex/hooks/dispatcher    # 필수
+  - codex/hooks-json          # 필수 — hooks.json에 dispatcher 등록
+  - codex/hooks/logging       # 선택
+  - codex/hooks/command-guard   # 선택
+  - codex/hooks/ktlint        # Kotlin 프로젝트 전용
+  - codex/hooks/kotest        # Kotlin 프로젝트 전용
+```
 
 ## 예시 — 프론트엔드 프로젝트
 
@@ -118,14 +171,47 @@ exclude:
   - codex/skills/migration-guide
 include:
   - copilot/instructions
+  - claude/hooks/dispatcher
+  - claude/settings
+  - claude/hooks/logging
+  - claude/hooks/command-guard
+  - codex/hooks/dispatcher
+  - codex/hooks-json
+  - codex/hooks/logging
+  - codex/hooks/command-guard
 ```
 
 ## 예시 — Kotlin/Spring 백엔드 프로젝트
 
 ```yaml
-# .harness/sync.yml — 기본값과 동일하므로 파일 자체를 생략해도 됩니다
+# .harness/sync.yml
 groups:
   - claude
   - codex
   - gemini
+
+exclude:
+  - claude/skills/git-commit
+  - claude/skills/write-pr
+  - claude/skills/test
+  - codex/skills/git-commit
+  - codex/skills/write-pr
+  - codex/skills/test
+
+include:
+  - claude/hooks/dispatcher
+  - claude/settings
+  - claude/hooks/logging
+  - claude/hooks/command-guard
+  - claude/hooks/ktlint
+  - claude/hooks/kotest
+  - codex/hooks/dispatcher
+  - codex/hooks-json
+  - codex/hooks/logging
+  - codex/hooks/command-guard
+  - codex/hooks/ktlint
+  - codex/hooks/kotest
+
+branch_prefix: update/
+base_branch: develop
 ```
