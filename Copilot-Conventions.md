@@ -2,7 +2,7 @@
 
 `.github/copilot-instructions.md` 작성 규칙입니다.
 
-> **주의**: `copilot-instructions.md`는 동기화 대상이 아닙니다. 각 프로젝트가 직접 관리합니다.  
+> **참고**: `copilot-instructions.md`는 기본 그룹에 포함되지 않습니다. 동기화를 원하면 `.harness/sync.yml`의 `include`에 `copilot/instructions`를 명시하세요.  
 > ai-harness의 `.github/copilot-instructions.md`는 이 레포 자체를 위한 파일입니다.
 
 ## 파일 위치

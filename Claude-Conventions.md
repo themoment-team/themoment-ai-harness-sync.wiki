@@ -7,9 +7,9 @@
 ```
 .claude/
 ├── agents/       # 서브에이전트 정의
-├── hooks/        # pre/post 훅
+├── hooks/        # dispatcher + 모듈 기반 훅 (opt-in 동기화)
 ├── rules/        # 각 프로젝트가 직접 관리 (동기화 제외)
-├── settings.json # 각 프로젝트가 직접 관리 (동기화 제외)
+├── settings.json # 훅 포함 시 자동 배포, 미포함 시 settings-base.json 배포
 └── skills/       # 스킬
 ```
 
@@ -107,18 +107,37 @@ description이 에이전트의 핵심 — Claude가 이걸 보고 자동 위임 
 
 ## 훅 (`hooks/`)
 
-### 파일
+### 디렉토리 구조
 
-| 파일 | 실행 시점 |
-|------|----------|
-| `preToolUse.sh` | 모든 도구 실행 전 |
-| `postToolUse.sh` | Edit·Write 실행 후 |
+dispatcher가 런타임에 `modules/` 디렉토리를 스캔하여 모듈을 자동 실행합니다.
 
-### 작성 규칙
+```
+.claude/hooks/
+├── dispatcher/
+│   ├── preToolUse.sh    ← modules/*/preToolUse.sh 자동 스캔·실행
+│   └── postToolUse.sh
+└── modules/
+    ├── logging/         ← preToolUse.sh
+    ├── command-guard/   ← preToolUse.sh
+    ├── ktlint/          ← postToolUse.sh
+    └── kotest/          ← postToolUse.sh
+```
+
+### dispatcher 진입점
+
+`claude/hooks/dispatcher` 항목 배포 시 dispatcher 파일이 타깃 레포의 `.claude/hooks/` 바로 아래에 위치합니다.
+
+| 파일 (타깃 레포 기준) | 실행 시점 |
+|----------------------|----------|
+| `.claude/hooks/preToolUse.sh` | 모든 도구 실행 전 |
+| `.claude/hooks/postToolUse.sh` | Edit·Write 실행 후 |
+
+### 모듈 작성 규칙
 
 - `#!/bin/bash` 또는 `#!/bin/sh` 헤더 필수
-- exit code 0 = 정상, 비정상 종료 시 도구 실행 차단됨 (preToolUse)
+- exit code: `0` = 정상 통과, `2` = 도구 실행 차단 (preToolUse), 그 외 = 오류
 - 무거운 작업 금지 — 훅은 빠르게 끝나야 함
+- 새 모듈 추가 시 `sync-manifest.yml`에 `groups: []`로 등록 (opt-in 전용)
 
 ---
 

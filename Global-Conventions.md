@@ -18,7 +18,6 @@ type(scope): 한국어 설명
 | `docs` | README·Wiki 등 문서 변경 |
 | `ci/cd` | 워크플로우·스크립트 변경 |
 | `refactor` | 구조 개선 (기능 변경 없음) |
-| `merge` | 브랜치 병합 |
 
 ### scope
 
