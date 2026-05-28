@@ -23,14 +23,14 @@
 
 ---
 
-### convention-validator
+### kotlin-convention-validator
 **Kotlin 전용.** `git diff HEAD` 기준 변경된 `.kt` 파일에서 컨벤션 위반을 감지하고 자동 수정합니다.  
 변경된 Kotlin 파일이 없으면 즉시 종료됩니다.
 
 검사 항목: DTO 어노테이션 타겟(`@field:` vs `@param:`), 로깅 스타일, `ExpectedException` 메시지 형식, `val/var` 사용, 생성자 주입, `@Transactional` 위치  
 수정 후 `ktlintFormat`으로 최종 포맷을 정리합니다.
 
-**트리거**: `컨벤션 검사해줘` / `convention-validator 실행해`
+**트리거**: `컨벤션 검사해줘` / `kotlin-convention-validator 실행해`
 
 ---
 
@@ -54,10 +54,10 @@
 
 ## 테스트
 
-### test-fixer
-Kotlin/Kotest 테스트를 실행하고 **실패를 진단·수정**합니다. 서비스 코드가 진실의 원천 — 서비스 동작이 바뀌면 테스트를 업데이트하고, 서비스 버그(NPE, 잘못된 로직)는 서비스에서 수정합니다. 최대 3회 재시도 후 결과 보고.
+### kotlin-test-fixer
+**Kotlin 전용.** Kotlin/Kotest 테스트를 실행하고 **실패를 진단·수정**합니다. 서비스 코드가 진실의 원천 — 서비스 동작이 바뀌면 테스트를 업데이트하고, 서비스 버그(NPE, 잘못된 로직)는 서비스에서 수정합니다. Gradle 모듈 구조를 동적으로 감지하며 최대 3회 재시도 후 결과 보고.
 
-**트리거**: `테스트 고쳐줘` / `test-fixer 실행해줘` / `<모듈명> 테스트 고쳐줘`
+**트리거**: `테스트 고쳐줘` / `kotlin-test-fixer 실행해줘` / `<모듈명> 테스트 고쳐줘`
 
 ---
 
