@@ -151,6 +151,24 @@ base_branch: main              # PR이 향할 기본 브랜치
 |----|------|
 | `copilot/instructions` | `.github/copilot-instructions.md` |
 
+## 버전 고정 (Version Pinning)
+
+`overrides` 값에 `true`/`false` 대신 버전 문자열을 지정하면 해당 항목이 아카이브된 버전으로 배포됩니다.
+
+```yaml
+overrides:
+  claude/skills/git-commit: "v1"    # v1 아카이브 고정
+  claude/skills/kotest-guide: true  # 최신 유지
+```
+
+- 아카이브가 없는 항목에 문자열을 지정하면 sync 시 경고 후 해당 항목을 건너뜁니다.
+- 사용 가능한 버전은 `sync-manifest.yml`의 `@version` ID 목록을 참고하세요.
+- `true` / `false` 동작은 기존과 동일합니다.
+
+### 현재 아카이브 항목
+
+아직 아카이브된 버전이 없습니다. 첫 breaking change 발생 시 추가됩니다.
+
 ## 훅 모듈 조합 방법
 
 훅은 디스패처가 `modules/` 디렉터리를 런타임에 스캔하는 방식으로 동작합니다.  
