@@ -1,7 +1,5 @@
-## 시작하기
+## 설정
 - [[Home]]
-- [[Getting-Started]]
-- [[GitHub-App-Setup]]
 - [[Per-Repo-Config]]
 
 ## 레퍼런스
