@@ -24,9 +24,11 @@
 ---
 
 ### convention-validator
-`git diff HEAD` 기준 변경된 파일에서 **Kotlin 컨벤션 위반을 감지하고 자동 수정**합니다.
+**Kotlin 전용.** `git diff HEAD` 기준 변경된 `.kt` 파일에서 컨벤션 위반을 감지하고 자동 수정합니다.  
+변경된 Kotlin 파일이 없으면 즉시 종료됩니다.
 
-검사 항목: DTO 어노테이션 타겟(`@field:` vs `@param:`), 로깅 스타일, `ExpectedException` 메시지 형식, `val/var` 사용, 생성자 주입, `@Transactional` 위치
+검사 항목: DTO 어노테이션 타겟(`@field:` vs `@param:`), 로깅 스타일, `ExpectedException` 메시지 형식, `val/var` 사용, 생성자 주입, `@Transactional` 위치  
+수정 후 `ktlintFormat`으로 최종 포맷을 정리합니다.
 
 **트리거**: `컨벤션 검사해줘` / `convention-validator 실행해`
 
