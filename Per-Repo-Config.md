@@ -34,16 +34,17 @@ overrides:
 # PR 설정 (생략하면 기본값 적용)
 branch_prefix: harness-sync/
 base_branch: main
+language: ko                   # sync PR 제목·본문 언어 (기본값: en)
 ```
 
 ## 사용 가능한 그룹
 
-| 그룹 | 동기화되는 경로 |
-|------|---------------|
-| `claude` | `.claude/skills/`, `.claude/agents/` |
-| `codex` | `.agents/skills/`, `.codex/config.toml` |
-| `gemini` | `.gemini/` |
-| `copilot` | `.github/copilot-instructions.md` |
+| 그룹        | 동기화되는 경로                                |
+|-----------|-----------------------------------------|
+| `claude`  | `.claude/skills/`, `.claude/agents/`    |
+| `codex`   | `.agents/skills/`, `.codex/config.toml` |
+| `gemini`  | `.gemini/`                              |
+| `copilot` | `.github/copilot-instructions.md`       |
 
 ## 항목 ID 목록
 
@@ -137,6 +138,23 @@ base_branch: main
 | `gemini/settings` | `.gemini/settings.json` |
 | `gemini/styleguide` | `.gemini/styleguide.md` |
 | `copilot/instructions` | `.github/copilot-instructions.md` |
+
+## PR 언어 설정
+
+`language` 필드로 sync PR의 제목과 본문 언어를 지정합니다. 기본값은 `en`(영어)입니다.
+
+| 값 | PR 제목 | PR 본문 |
+|----|---------|---------|
+| `en` (기본) | `Sync files from themoment-ai-harness-sync` | 영어 |
+| `ko` | `[global] {가장 규모가 큰 커밋의 ': ' 이후 텍스트}` | 한국어 |
+
+`ko` 설정 시 제목은 해당 sync를 유발한 하네스 커밋 중 변경 파일 수가 가장 많은 커밋의 메시지에서 `: ` 이후 부분을 추출합니다.
+
+예시: 하네스에 `update(claude): write-pr 스킬 개선` 커밋이 push되면 → PR 제목 `[global] write-pr 스킬 개선`
+
+```yaml
+language: ko
+```
 
 ## 버전 고정
 
