@@ -3,13 +3,22 @@
 파일 저장·명령어 실행 등 도구 호출 시점에 자동으로 동작하는 훅 모듈 목록입니다.
 
 > 훅은 **opt-in** 방식입니다. `.harness/sync.yml`의 `overrides`에 명시해야 활성화됩니다.  
-> 사용하려면 반드시 `dispatcher`와 `settings`를 함께 활성화해야 합니다.
+> 사용하려면 반드시 `dispatcher`와 `settings`(Claude) 또는 `hooks-json`(Codex)을 함께 활성화해야 합니다.
+
+Claude Code와 Codex는 훅 시스템이 **각각 독립적**이며 ID도 분리되어 있습니다.  
+같은 기능을 양쪽에서 쓰려면 `claude/hooks/*`와 `codex/hooks/*`를 **둘 다 명시**해야 합니다.
 
 ```yaml
+# Claude Code 훅
 overrides:
   claude/hooks/dispatcher: true  # 필수
   claude/settings: true          # 필수
   claude/hooks/<module>: true    # 원하는 모듈 추가
+
+# Codex 훅 (Claude와 별개 — 공유되지 않음)
+  codex/hooks/dispatcher: true   # 필수
+  codex/hooks-json: true         # 필수
+  codex/hooks/<module>: true     # 원하는 모듈 추가
 ```
 
 ---
@@ -127,31 +136,58 @@ Vitest 설정이 없으면 동작하지 않습니다.
 
 ## 프로젝트 유형별 추천 조합
 
+> `claude/hooks/*`와 `codex/hooks/*`는 각각 독립적으로 활성화해야 합니다.
+
 **Kotlin / Spring Boot**
 ```yaml
+# Claude Code
 claude/hooks/dispatcher: true
 claude/settings: true
 claude/hooks/secret-guard: true
 claude/hooks/command-guard: true
 claude/hooks/ktlint: true
 claude/hooks/kotest: true
+
+# Codex
+codex/hooks/dispatcher: true
+codex/hooks-json: true
+codex/hooks/secret-guard: true
+codex/hooks/command-guard: true
+codex/hooks/ktlint: true
+codex/hooks/kotest: true
 ```
 
 **TypeScript (Biome)**
 ```yaml
+# Claude Code
 claude/hooks/dispatcher: true
 claude/settings: true
 claude/hooks/secret-guard: true
 claude/hooks/command-guard: true
 claude/hooks/biome: true
 claude/hooks/ts-check: true
+
+# Codex
+codex/hooks/dispatcher: true
+codex/hooks-json: true
+codex/hooks/secret-guard: true
+codex/hooks/command-guard: true
+codex/hooks/biome: true
 ```
 
 **Python**
 ```yaml
+# Claude Code
 claude/hooks/dispatcher: true
 claude/settings: true
 claude/hooks/secret-guard: true
 claude/hooks/command-guard: true
 claude/hooks/ruff: true
+
+# Codex
+codex/hooks/dispatcher: true
+codex/hooks-json: true
+codex/hooks/secret-guard: true
+codex/hooks/command-guard: true
+codex/hooks/ruff: true
 ```

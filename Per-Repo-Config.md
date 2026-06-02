@@ -27,9 +27,12 @@ groups:
 # false: 그룹 내 항목 제외 | true: opt-in 항목 추가 | "v1": 버전 고정
 overrides:
   claude/skills/kotest-guide: false  # 이 스킬은 받지 않음
-  claude/hooks/dispatcher: true      # opt-in 훅 활성화
+  claude/hooks/dispatcher: true      # Claude 훅 활성화 (opt-in)
   claude/settings: true
   claude/hooks/ktlint: true
+  codex/hooks/dispatcher: true       # Codex 훅 활성화 (Claude와 별개 — 공유되지 않음)
+  codex/hooks-json: true
+  codex/hooks/ktlint: true
 
 # PR 설정 (생략하면 기본값 적용)
 branch_prefix: harness-sync/
