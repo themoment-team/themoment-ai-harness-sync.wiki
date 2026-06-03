@@ -36,7 +36,7 @@ overrides:
 
 # PR 설정 (생략하면 기본값 적용)
 branch_prefix: harness-sync/
-base_branch: main
+base_branch: main              # sync 브랜치를 분기하고 PR을 보낼 대상 브랜치
 language: ko                   # sync PR 제목·본문 언어 (기본값: en)
 ```
 
@@ -141,6 +141,25 @@ language: ko                   # sync PR 제목·본문 언어 (기본값: en)
 | `gemini/settings` | `.gemini/settings.json` |
 | `gemini/styleguide` | `.gemini/styleguide.md` |
 | `copilot/instructions` | `.github/copilot-instructions.md` |
+
+## 대상 브랜치 설정 (`base_branch`)
+
+`base_branch`는 sync 브랜치를 **분기하는 기준이자 PR을 보낼 대상** 브랜치입니다.
+생략하면 레포의 GitHub 기본 브랜치(`main` 또는 `master`)가 쓰입니다.
+
+> ⚠️ **개발 브랜치와 기본 브랜치가 다르면 반드시 지정하세요.**
+> 예를 들어 GitHub 기본 브랜치는 `master`인데 실제 개발은 `develop`에서 하고,
+> `master`가 `develop`보다 뒤처져 있는 경우, `base_branch`를 생략하면 동기화가
+> 뒤처진 `master` 기준으로 분기한 뒤 PR만 `develop`으로 향하게 됩니다.
+> 그러면 `develop`에 **이미 반영된 내용이 phantom diff로 PR에 계속 올라옵니다.**
+> 이때는 `base_branch: develop`으로 명시하면 됩니다.
+
+```yaml
+base_branch: develop
+```
+
+이렇게 하면 sync 브랜치가 `develop`에서 분기되므로, `develop`과 내용이 같으면
+diff가 없어 **PR이 아예 생성되지 않고**, 실제로 다를 때만 정확한 PR이 열립니다.
 
 ## PR 언어 설정
 
