@@ -1,9 +1,11 @@
 # Agents Reference
 
-트리거 문구를 입력하면 Claude가 자동으로 위임하는 서브에이전트 목록입니다.  
+트리거 문구를 입력하면 Claude(또는 Codex)가 자동으로 위임하는 서브에이전트 목록입니다.  
 직접 이름을 언급해 호출할 수도 있습니다.
 
-> 각 에이전트는 `.claude/agents/<name>.md` 에 정의되어 있습니다.
+> 각 에이전트는 Claude용 `.claude/agents/<name>.md` 와 Codex용 `.codex/agents/<name>.toml` 에 동일한 본문으로 정의되어 있습니다.
+> 본문은 같지만 헤더 포맷이 다릅니다 — Claude는 YAML frontmatter, Codex는 TOML(`name`/`description`/`developer_instructions` + `sandbox_mode`·`model_reasoning_effort`). 두 디렉토리는 독립 시스템이라 각각 유지됩니다.
+> 작성 규칙은 [[Claude-Conventions]] / [[Codex-Conventions]]를 참고하세요.
 
 ---
 

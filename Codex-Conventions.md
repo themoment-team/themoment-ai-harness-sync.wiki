@@ -8,6 +8,8 @@
 .codex/
 ├── config.toml     # Codex 전역 설정
 ├── hooks.json      # 훅 이벤트 매핑 (dispatcher 등록)
+├── agents/         # .claude/agents/와 동일한 서브에이전트 (Codex TOML 포맷)
+│   └── agent-name.toml
 └── hooks/
     ├── dispatcher/
     │   ├── pre-tool-use.sh   ← modules/*/pre-tool-use.sh 자동 스캔·실행
@@ -59,6 +61,30 @@ dispatcher를 Codex 훅으로 등록하는 파일입니다. `codex/hooks-json` �
   }
 }
 ```
+
+## `.codex/agents/` 서브에이전트
+
+`.claude/agents/`와 동일한 서브에이전트를 Codex TOML 포맷으로 제공합니다.  
+Codex는 명시적 위임 요청 또는 트리거 문구를 감지하면 이 에이전트를 스폰합니다. 에이전트 설명은 [[Agents-Reference]]를 참고하세요.
+
+각 `.toml` 파일의 필수 필드는 `name` / `description` / `developer_instructions`이며, 선택 필드로 `model_reasoning_effort`(`low`/`medium`/`high`)와 `sandbox_mode`(`read-only`/`workspace-write`)를 사용합니다.
+
+```toml
+name = "agent-name"
+description = '''트리거 문구를 포함한 설명. 예: '컨벤션 검사해줘' / 'agent-name 실행해' '''
+model_reasoning_effort = "medium"
+sandbox_mode = "read-only"
+developer_instructions = '''
+에이전트 본문 (Role → Context → Steps → Output → Constraints).
+'''
+```
+
+작성 규칙:
+
+- `developer_instructions`는 **literal string**(`'''…'''`)으로 작성한다 — 본문에 포함된 grep 정규식의 백슬래시(`\.kt`, `\s` 등)가 basic string 이스케이프와 충돌하기 때문
+- `model`은 생략해 `config.toml`의 전역 모델을 상속한다 (잘못된 모델 ID 위험 회피). 작업 무게는 `model_reasoning_effort`로 차등
+- 읽기 전용 에이전트는 `sandbox_mode = "read-only"`, 파일을 편집하는 에이전트는 `"workspace-write"`
+- `.claude/`와 `.codex/`는 독립 시스템이다 — 본문은 같아도 두 파일을 각각 유지·등록해야 한다
 
 ## 훅 모듈 (`hooks/modules/`)
 

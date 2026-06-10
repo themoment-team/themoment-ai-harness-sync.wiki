@@ -56,7 +56,7 @@ language: ko                   # sync PR 제목·본문 언어 (기본값: en)
 | 그룹        | 동기화되는 경로                                |
 |-----------|-----------------------------------------|
 | `claude`  | `.claude/skills/`, `.claude/agents/`    |
-| `codex`   | `.agents/skills/`, `.codex/config.toml` |
+| `codex`   | `.agents/skills/`, `.codex/agents/`, `.codex/config.toml` |
 | `gemini`  | `.gemini/`                              |
 | `copilot` | `.github/copilot-instructions.md`       |
 
@@ -82,10 +82,10 @@ language: ko                   # sync PR 제목·본문 언어 (기본값: en)
 | `claude/skills/test` | `.claude/skills/test/` |
 | `claude/skills/write-pr` | `.claude/skills/write-pr/` |
 | `claude/agents/contradiction-finder` | `.claude/agents/contradiction-finder.md` |
-| `claude/agents/convention-validator` | `.claude/agents/convention-validator.md` |
+| `claude/agents/kotlin-convention-validator` | `.claude/agents/kotlin-convention-validator.md` |
 | `claude/agents/doc-polisher` | `.claude/agents/doc-polisher.md` |
 | `claude/agents/prompt-polisher` | `.claude/agents/prompt-polisher.md` |
-| `claude/agents/test-fixer` | `.claude/agents/test-fixer.md` |
+| `claude/agents/kotlin-test-fixer` | `.claude/agents/kotlin-test-fixer.md` |
 | `claude/agents/web-researcher` | `.claude/agents/web-researcher.md` |
 
 ### claude 훅 (opt-in 전용)
@@ -128,6 +128,12 @@ language: ko                   # sync PR 제목·본문 언어 (기본값: en)
 | `codex/skills/systematic-debugging` | `.agents/skills/systematic-debugging/` |
 | `codex/skills/test` | `.agents/skills/test/` |
 | `codex/skills/write-pr` | `.agents/skills/write-pr/` |
+| `codex/agents/contradiction-finder` | `.codex/agents/contradiction-finder.toml` |
+| `codex/agents/kotlin-convention-validator` | `.codex/agents/kotlin-convention-validator.toml` |
+| `codex/agents/doc-polisher` | `.codex/agents/doc-polisher.toml` |
+| `codex/agents/prompt-polisher` | `.codex/agents/prompt-polisher.toml` |
+| `codex/agents/kotlin-test-fixer` | `.codex/agents/kotlin-test-fixer.toml` |
+| `codex/agents/web-researcher` | `.codex/agents/web-researcher.toml` |
 | `codex/config` | `.codex/config.toml` |
 | `codex/hooks/dispatcher` | `.codex/hooks/` |
 | `codex/hooks-json` | `.codex/hooks.json` |
