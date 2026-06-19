@@ -94,23 +94,23 @@ pr_label: false                # sync PR 라벨 부착 여부 (기본값: true)
 훅 사용 시 `dispatcher`와 `settings`는 **반드시** 함께 활성화해야 합니다.  
 각 모듈 설명 및 추천 조합은 [[Hooks-Reference]]를 참고하세요.
 
-| ID | 배포 경로 |
-|----|----------|
-| `claude/hooks/dispatcher` | `.claude/hooks/` |
-| `claude/settings` | `.claude/settings.json` |
-| `claude/hooks/logging` | `.claude/hooks/modules/logging/` |
+| ID                           | 배포 경로                                  |
+|------------------------------|----------------------------------------|
+| `claude/hooks/dispatcher`    | `.claude/hooks/`                       |
+| `claude/settings`            | `.claude/settings.json`                |
+| `claude/hooks/logging`       | `.claude/hooks/modules/logging/`       |
 | `claude/hooks/command-guard` | `.claude/hooks/modules/command-guard/` |
-| `claude/hooks/secret-guard` | `.claude/hooks/modules/secret-guard/` |
-| `claude/hooks/ktlint` | `.claude/hooks/modules/ktlint/` |
-| `claude/hooks/kotest` | `.claude/hooks/modules/kotest/` |
-| `claude/hooks/spotless` | `.claude/hooks/modules/spotless/` |
-| `claude/hooks/biome` | `.claude/hooks/modules/biome/` |
-| `claude/hooks/eslint` | `.claude/hooks/modules/eslint/` |
-| `claude/hooks/prettier` | `.claude/hooks/modules/prettier/` |
-| `claude/hooks/ts-check` | `.claude/hooks/modules/ts-check/` |
-| `claude/hooks/jest` | `.claude/hooks/modules/jest/` |
-| `claude/hooks/vitest` | `.claude/hooks/modules/vitest/` |
-| `claude/hooks/ruff` | `.claude/hooks/modules/ruff/` |
+| `claude/hooks/secret-guard`  | `.claude/hooks/modules/secret-guard/`  |
+| `claude/hooks/ktlint`        | `.claude/hooks/modules/ktlint/`        |
+| `claude/hooks/gradle-test`   | `.claude/hooks/modules/gradle-test/`   |
+| `claude/hooks/spotless`      | `.claude/hooks/modules/spotless/`      |
+| `claude/hooks/biome`         | `.claude/hooks/modules/biome/`         |
+| `claude/hooks/eslint`        | `.claude/hooks/modules/eslint/`        |
+| `claude/hooks/prettier`      | `.claude/hooks/modules/prettier/`      |
+| `claude/hooks/ts-check`      | `.claude/hooks/modules/ts-check/`      |
+| `claude/hooks/jest`          | `.claude/hooks/modules/jest/`          |
+| `claude/hooks/vitest`        | `.claude/hooks/modules/vitest/`        |
+| `claude/hooks/ruff`          | `.claude/hooks/modules/ruff/`          |
 
 ### codex 그룹
 
@@ -142,7 +142,7 @@ pr_label: false                # sync PR 라벨 부착 여부 (기본값: true)
 | `codex/hooks/command-guard` | `.codex/hooks/modules/command-guard/` |
 | `codex/hooks/secret-guard` | `.codex/hooks/modules/secret-guard/` |
 | `codex/hooks/ktlint` | `.codex/hooks/modules/ktlint/` |
-| `codex/hooks/kotest` | `.codex/hooks/modules/kotest/` |
+| `codex/hooks/gradle-test` | `.codex/hooks/modules/gradle-test/` |
 | `codex/hooks/spotless` | `.codex/hooks/modules/spotless/` |
 | `codex/hooks/biome` | `.codex/hooks/modules/biome/` |
 | `codex/hooks/eslint` | `.codex/hooks/modules/eslint/` |
@@ -265,13 +265,13 @@ overrides:
   claude/hooks/secret-guard: true
   claude/hooks/command-guard: true
   claude/hooks/ktlint: true
-  claude/hooks/kotest: true
+  claude/hooks/gradle-test: true
   codex/hooks/dispatcher: true
   codex/hooks-json: true
   codex/hooks/secret-guard: true
   codex/hooks/command-guard: true
   codex/hooks/ktlint: true
-  codex/hooks/kotest: true
+  codex/hooks/gradle-test: true
 
 branch_prefix: update/
 base_branch: develop

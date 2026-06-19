@@ -18,7 +18,7 @@
         ├── logging/          ← pre-tool-use.sh
         ├── command-guard/    ← pre-tool-use.sh
         ├── ktlint/           ← post-tool-use.sh
-        └── kotest/           ← post-tool-use.sh
+        └── gradle-test/      ← post-tool-use.sh
 
 .agents/
 └── skills/         # .claude/skills/와 동일한 스킬 (Codex 호환 포맷)
@@ -95,7 +95,7 @@ dispatcher가 런타임에 `modules/` 디렉토리를 스캔하여 모듈을 자
 | `logging` | `pre-tool-use.sh` | 도구 실행 전 |
 | `command-guard` | `pre-tool-use.sh` | 도구 실행 전 |
 | `ktlint` | `post-tool-use.sh` | 도구 실행 후 |
-| `kotest` | `post-tool-use.sh` | 도구 실행 후 |
+| `gradle-test` | `post-tool-use.sh` | 도구 실행 후 |
 
 모듈 작성 규칙 (`exit 0` / `exit 2` 등)은 [Claude Conventions — 훅](Claude-Conventions#훅-hooks)과 동일합니다.  
 모든 훅 항목은 어느 그룹에도 기본 포함되지 않으며 반드시 `include`에 명시해야 합니다.

@@ -61,10 +61,12 @@ overrides:
 
 ---
 
-### kotest `postToolUse`
-`*ServiceImpl.kt` 저장 시 **관련 Kotest 테스트를 자동 실행**합니다.
+### gradle-test `postToolUse`
+`*ServiceImpl.kt` 저장 시 **대응되는 Gradle 테스트 태스크를 자동 실행**합니다 (JUnit·Kotest 등 프레임워크 무관).
+`src/` 위치를 기준으로 모듈을 판별해 단일모듈(`:test`)·멀티모듈(`:moduleA:test`)·중첩모듈(`:a:b:test`)을 모두 처리합니다.
+프로젝트 루트는 `git rev-parse`로 찾고, `gradlew`가 없으면 PATH의 `gradle`로 폴백합니다.
 
-**적용 대상**: Kotlin/Spring Boot 프로젝트
+**적용 대상**: Gradle 기반 Kotlin/Java 프로젝트
 
 ---
 
@@ -146,7 +148,7 @@ claude/settings: true
 claude/hooks/secret-guard: true
 claude/hooks/command-guard: true
 claude/hooks/ktlint: true
-claude/hooks/kotest: true
+claude/hooks/gradle-test: true
 
 # Codex
 codex/hooks/dispatcher: true
@@ -154,7 +156,7 @@ codex/hooks-json: true
 codex/hooks/secret-guard: true
 codex/hooks/command-guard: true
 codex/hooks/ktlint: true
-codex/hooks/kotest: true
+codex/hooks/gradle-test: true
 ```
 
 **TypeScript (Biome)**

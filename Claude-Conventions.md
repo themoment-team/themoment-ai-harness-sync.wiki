@@ -120,7 +120,7 @@ dispatcher가 런타임에 `modules/` 디렉토리를 스캔하여 모듈을 자
     ├── logging/         ← preToolUse.sh
     ├── command-guard/   ← preToolUse.sh
     ├── ktlint/          ← postToolUse.sh
-    └── kotest/          ← postToolUse.sh
+    └── gradle-test/     ← postToolUse.sh
 ```
 
 ### dispatcher 진입점
