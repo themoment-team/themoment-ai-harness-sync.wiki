@@ -62,7 +62,7 @@ overrides:
 ---
 
 ### gradle-test `postToolUse`
-`*ServiceImpl.kt` 저장 시 **대응되는 Gradle 테스트 태스크를 자동 실행**합니다 (JUnit·Kotest 등 프레임워크 무관).
+`*ServiceImpl.kt` / `*ServiceImpl.java` 저장 시 **대응되는 Gradle 테스트 태스크를 자동 실행**합니다 (Kotlin·Java, JUnit·Kotest 등 언어·프레임워크 무관).
 `src/` 위치를 기준으로 모듈을 판별해 단일모듈(`:test`)·멀티모듈(`:moduleA:test`)·중첩모듈(`:a:b:test`)을 모두 처리합니다.
 프로젝트 루트는 `git rev-parse`로 찾고, `gradlew`가 없으면 PATH의 `gradle`로 폴백합니다.
 
