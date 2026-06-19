@@ -49,6 +49,7 @@ overrides:
 branch_prefix: harness-sync/
 base_branch: main              # sync 브랜치를 분기하고 PR을 보낼 대상 브랜치
 language: ko                   # sync PR 제목·본문 언어 (기본값: en)
+pr_label: false                # sync PR 라벨 부착 여부 (기본값: true)
 ```
 
 ## 사용 가능한 그룹
@@ -193,6 +194,21 @@ diff가 없어 **PR이 아예 생성되지 않고**, 실제로 다를 때만 정
 
 ```yaml
 language: ko
+```
+
+## PR 라벨 설정
+
+`pr_label` 필드로 sync PR에 붙는 `harness sync:하네스 동기화` 라벨 부착 여부를 제어합니다. 기본값은 `true`(라벨 부착)입니다.
+
+| 값 | 동작 |
+|----|------|
+| `true` (기본) | sync PR과 cleanup PR에 `harness sync:하네스 동기화` 라벨을 붙임 |
+| `false` | 라벨을 붙이지 않음 |
+
+타깃 레포에 해당 라벨이 없거나, 레포 자체 라벨 정책으로 관리하고 싶을 때 `false`로 끄면 됩니다. 이 설정은 일반 sync PR과 구 파일 정리(cleanup) PR 양쪽 모두에 적용됩니다.
+
+```yaml
+pr_label: false
 ```
 
 ## 버전 고정
