@@ -33,7 +33,6 @@ groups:
   - claude    # Claude Code 스킬·에이전트
   - codex     # Codex/Agents CLI 스킬·설정
   - gemini    # Gemini CLI 설정
-  # - copilot # Copilot instructions
 
 # false: 그룹 내 항목 제외 | true: opt-in 항목 추가 | "v1": 버전 고정
 overrides:
@@ -58,8 +57,7 @@ pr_label: false                # sync PR 라벨 부착 여부 (기본값: true)
 |-----------|-----------------------------------------|
 | `claude`  | `.claude/skills/`, `.claude/agents/`    |
 | `codex`   | `.agents/skills/`, `.codex/agents/`, `.codex/config.toml` |
-| `gemini`  | `.gemini/`                              |
-| `copilot` | `.github/copilot-instructions.md`       |
+| `gemini`  | `.gemini/settings.json`                 |
 
 ## 항목 ID 목록
 
@@ -152,13 +150,11 @@ pr_label: false                # sync PR 라벨 부착 여부 (기본값: true)
 | `codex/hooks/vitest` | `.codex/hooks/modules/vitest/` |
 | `codex/hooks/ruff` | `.codex/hooks/modules/ruff/` |
 
-### gemini / copilot 그룹
+### gemini 그룹
 
 | ID | 배포 경로 |
 |----|----------|
 | `gemini/settings` | `.gemini/settings.json` |
-| `gemini/styleguide` | `.gemini/styleguide.md` |
-| `copilot/instructions` | `.github/copilot-instructions.md` |
 
 ## 대상 브랜치 설정 (`base_branch`)
 

@@ -1,6 +1,6 @@
 # AI Harness Wiki
 
-레포에 `.harness/sync.yml` 파일 하나를 추가하면 Claude, Codex, Gemini, Copilot 설정이 자동으로 동기화됩니다.
+레포에 `.harness/sync.yml` 파일 하나를 추가하면 Claude, Codex, Gemini 설정이 자동으로 동기화됩니다.
 
 ## 빠른 시작
 
