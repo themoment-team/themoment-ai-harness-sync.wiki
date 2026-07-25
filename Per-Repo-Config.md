@@ -29,6 +29,8 @@ your-repo/
 ## 설정 형식
 
 ```yaml
+enabled: true   # 이 레포의 동기화 사용 여부 (기본값: true)
+
 groups:
   - claude    # Claude Code 스킬·에이전트
   - codex     # Codex/Agents CLI 스킬·설정
@@ -155,6 +157,26 @@ pr_label: false                # sync PR 라벨 부착 여부 (기본값: true)
 | ID | 배포 경로 |
 |----|----------|
 | `gemini/settings` | `.gemini/settings.json` |
+
+## 동기화 활성화 / 비활성화 (`enabled`)
+
+`enabled` 필드로 해당 레포의 동기화 자체를 켜고 끕니다. 기본값은 `true`입니다.
+
+| 값 | 동작 |
+|----|------|
+| `true` (기본) | 평소대로 동기화 |
+| `false` | 이 레포는 동기화 대상에서 제외 — sync PR도 cleanup PR도 만들어지지 않음 |
+
+```yaml
+enabled: false
+```
+
+`false`로 두면 매트릭스 산출 단계에서 아예 제외되므로 파일 비교조차 하지 않습니다.
+GitHub App을 제거하지 않고 **일시적으로 동기화만 멈추고 싶을 때** 사용하세요.
+필드를 생략하거나 `.harness/sync.yml` 파일 자체가 없으면 기본값 `true`가 적용됩니다.
+
+> 이미 열려 있는 sync PR은 자동으로 닫히지 않습니다. 필요하면 직접 닫으세요.
+> 다시 `true`로 바꾸면 다음 실행부터 정상 동기화됩니다.
 
 ## 대상 브랜치 설정 (`base_branch`)
 
