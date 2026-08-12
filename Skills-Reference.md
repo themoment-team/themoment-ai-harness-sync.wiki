@@ -40,3 +40,15 @@ Claude Code에서 `/skill-name` 으로 직접 호출하는 스킬 목록입니�
 | 스킬 | 호출 | 설명 |
 |------|------|------|
 | `docker` | `/docker` | Dockerfile·docker-compose 작성 가이드. 멀티스테이지 빌드, 레이어 캐싱, 보안 best practice, compose 서비스 연결 |
+
+## 프론트엔드 (Next.js / FSD)
+
+| 스킬 | 호출 | 설명 |
+|------|------|------|
+| `nextjs-fsd-architecture` | `/nextjs-fsd-architecture` | Next.js App Router 단일 앱의 FSD 구조, `views` 레이어, `config` 세그먼트, `entities/@x` 공개 API, FSD 검사 설정 |
+| `nextjs-turborepo-fsd` | `/nextjs-turborepo-fsd` | 다중 Next.js 앱과 공유 FSD package의 경계, 엔티티 승격, 다중 source root 검사 |
+| `nextjs-package-boundaries` | `/nextjs-package-boundaries` | server-only 진입점, source-consumed package와 prebuilt UI package의 경계, `transpilePackages` 기준 |
+| `tailwind-shadcn` | `/tailwind-shadcn` | Tailwind 클래스와 `cn()`, 디자인 토큰, shadcn primitive·도메인 UI 소유권 |
+| `tanstack-query-zod` | `/tanstack-query-zod` | typed API wrapper, TanStack Query key·hook, Zod schema와 inferred request type 규칙 |
+
+설치와 프로젝트 구조는 [[Frontend-Architecture]]를 참고하세요.

@@ -23,6 +23,7 @@ groups:
 - [[Skills-Reference]] — 스킬 목록과 각 스킬의 역할
 - [[Agents-Reference]] — 서브에이전트 목록과 트리거 문구
 - [[Hooks-Reference]] — 훅 모듈 목록과 프로젝트 유형별 추천 조합
+- [[Frontend-Architecture]] — Next.js App Router, FSD, Turborepo 프론트엔드 규칙
 
 ### 컨벤션
 - [[Claude-Conventions]] — 스킬·에이전트·훅 작성 규칙

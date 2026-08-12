@@ -36,6 +36,15 @@
 
 ---
 
+### frontend-convention-validator
+**TypeScript/TSX 전용 읽기 검사기**입니다. FSD import 방향·같은 layer slice 경계(`entities/@x/<consumer>` 예외), Tailwind/shadcn 소유권, TanStack Query/Zod 규칙, server-only 진입점을 검사합니다.
+
+FSD 프로젝트에 `lint:fsd` 스크립트가 있으면 실행 결과를 보고하며, 근거 없는 FSD 위반을 추정하지 않습니다. 파일을 수정하거나 커밋하지 않습니다.
+
+**트리거**: `프론트엔드 컨벤션 검사해줘` / `frontend-convention-validator 실행해`
+
+---
+
 ### doc-polisher
 프로젝트 **문서 파일을 업데이트하고 정리**합니다. 코드 스니펫을 최신 `.kt` 파일 패턴으로 갱신하고, 설명을 단순화하며, 누락된 컨벤션을 추가합니다.
 

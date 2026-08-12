@@ -6,6 +6,7 @@
 - [[Skills-Reference]]
 - [[Agents-Reference]]
 - [[Hooks-Reference]]
+- [[Frontend-Architecture]]
 
 ## 컨벤션
 - [[Global-Conventions]]

@@ -86,8 +86,14 @@ pr_label: false                # sync PR 라벨 부착 여부 (기본값: true)
 | `claude/skills/write-pr` | `.claude/skills/write-pr/` |
 | `claude/skills/the-sdk` | `.claude/skills/the-sdk/` |
 | `claude/skills/java-spring-arch` | `.claude/skills/java-spring-arch/` |
+| `claude/skills/nextjs-fsd-architecture` | `.claude/skills/nextjs-fsd-architecture/` |
+| `claude/skills/nextjs-turborepo-fsd` | `.claude/skills/nextjs-turborepo-fsd/` |
+| `claude/skills/nextjs-package-boundaries` | `.claude/skills/nextjs-package-boundaries/` |
+| `claude/skills/tailwind-shadcn` | `.claude/skills/tailwind-shadcn/` |
+| `claude/skills/tanstack-query-zod` | `.claude/skills/tanstack-query-zod/` |
 | `claude/agents/contradiction-finder` | `.claude/agents/contradiction-finder.md` |
 | `claude/agents/kotlin-convention-validator` | `.claude/agents/kotlin-convention-validator.md` |
+| `claude/agents/frontend-convention-validator` | `.claude/agents/frontend-convention-validator.md` |
 | `claude/agents/doc-polisher` | `.claude/agents/doc-polisher.md` |
 | `claude/agents/prompt-polisher` | `.claude/agents/prompt-polisher.md` |
 | `claude/agents/kotlin-test-fixer` | `.claude/agents/kotlin-test-fixer.md` |
@@ -118,6 +124,15 @@ pr_label: false                # sync PR 라벨 부착 여부 (기본값: true)
 | `claude/hooks/vitest`        | `.claude/hooks/modules/vitest/`        |
 | `claude/hooks/ruff`          | `.claude/hooks/modules/ruff/`          |
 
+### Next.js FSD 프로젝트 파일 (opt-in 전용)
+
+기존 프로젝트 루트 설정을 덮어쓸 수 있으므로 Next.js FSD 프로젝트에서만 활성화하세요. 자세한 구조와 설치 방법은 [[Frontend-Architecture]]를 참고하세요.
+
+| ID | 배포 경로 |
+|----|----------|
+| `nextjs/fsd/steiger-config` | `steiger.config.mjs` |
+| `nextjs/fsd/dependency-check` | `scripts/check-fsd-dependencies.mjs` |
+
 ### codex 그룹
 
 | ID | 배포 경로 |
@@ -137,8 +152,14 @@ pr_label: false                # sync PR 라벨 부착 여부 (기본값: true)
 | `codex/skills/write-pr` | `.agents/skills/write-pr/` |
 | `codex/skills/the-sdk` | `.agents/skills/the-sdk/` |
 | `codex/skills/java-spring-arch` | `.agents/skills/java-spring-arch/` |
+| `codex/skills/nextjs-fsd-architecture` | `.agents/skills/nextjs-fsd-architecture/` |
+| `codex/skills/nextjs-turborepo-fsd` | `.agents/skills/nextjs-turborepo-fsd/` |
+| `codex/skills/nextjs-package-boundaries` | `.agents/skills/nextjs-package-boundaries/` |
+| `codex/skills/tailwind-shadcn` | `.agents/skills/tailwind-shadcn/` |
+| `codex/skills/tanstack-query-zod` | `.agents/skills/tanstack-query-zod/` |
 | `codex/agents/contradiction-finder` | `.codex/agents/contradiction-finder.toml` |
 | `codex/agents/kotlin-convention-validator` | `.codex/agents/kotlin-convention-validator.toml` |
+| `codex/agents/frontend-convention-validator` | `.codex/agents/frontend-convention-validator.toml` |
 | `codex/agents/doc-polisher` | `.codex/agents/doc-polisher.toml` |
 | `codex/agents/prompt-polisher` | `.codex/agents/prompt-polisher.toml` |
 | `codex/agents/kotlin-test-fixer` | `.codex/agents/kotlin-test-fixer.toml` |
@@ -284,6 +305,8 @@ overrides:
   codex/hooks-json: true
   codex/hooks/secret-guard: true
   codex/hooks/command-guard: true
+  nextjs/fsd/steiger-config: true
+  nextjs/fsd/dependency-check: true
 ```
 
 ## 예시 — Kotlin / Spring Boot 백엔드
