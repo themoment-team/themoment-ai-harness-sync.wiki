@@ -26,6 +26,8 @@ your-repo/
     └── sync.yml
 ```
 
+> `.harness/sync.yml`은 **레포의 기본 브랜치**에서 읽습니다. `base_branch: develop`을 사용하더라도 이 설정 파일은 기본 브랜치에 있어야 합니다.
+
 ## 설정 형식
 
 ```yaml
@@ -82,6 +84,8 @@ pr_label: false                # sync PR 라벨 부착 여부 (기본값: true)
 | `claude/skills/systematic-debugging` | `.claude/skills/systematic-debugging/` |
 | `claude/skills/test` | `.claude/skills/test/` |
 | `claude/skills/write-pr` | `.claude/skills/write-pr/` |
+| `claude/skills/the-sdk` | `.claude/skills/the-sdk/` |
+| `claude/skills/java-spring-arch` | `.claude/skills/java-spring-arch/` |
 | `claude/agents/contradiction-finder` | `.claude/agents/contradiction-finder.md` |
 | `claude/agents/kotlin-convention-validator` | `.claude/agents/kotlin-convention-validator.md` |
 | `claude/agents/doc-polisher` | `.claude/agents/doc-polisher.md` |
@@ -93,6 +97,8 @@ pr_label: false                # sync PR 라벨 부착 여부 (기본값: true)
 
 훅 사용 시 `dispatcher`와 `settings`는 **반드시** 함께 활성화해야 합니다.  
 각 모듈 설명 및 추천 조합은 [[Hooks-Reference]]를 참고하세요.
+
+`claude/settings`만 활성화하면 훅이 없는 기본 설정이 배포됩니다. 하나 이상의 Claude 훅을 함께 활성화하면 훅 등록이 포함된 설정이 배포됩니다.
 
 | ID                           | 배포 경로                                  |
 |------------------------------|----------------------------------------|
@@ -129,6 +135,8 @@ pr_label: false                # sync PR 라벨 부착 여부 (기본값: true)
 | `codex/skills/systematic-debugging` | `.agents/skills/systematic-debugging/` |
 | `codex/skills/test` | `.agents/skills/test/` |
 | `codex/skills/write-pr` | `.agents/skills/write-pr/` |
+| `codex/skills/the-sdk` | `.agents/skills/the-sdk/` |
+| `codex/skills/java-spring-arch` | `.agents/skills/java-spring-arch/` |
 | `codex/agents/contradiction-finder` | `.codex/agents/contradiction-finder.toml` |
 | `codex/agents/kotlin-convention-validator` | `.codex/agents/kotlin-convention-validator.toml` |
 | `codex/agents/doc-polisher` | `.codex/agents/doc-polisher.toml` |
@@ -174,6 +182,14 @@ enabled: false
 `false`로 두면 매트릭스 산출 단계에서 아예 제외되므로 파일 비교조차 하지 않습니다.
 GitHub App을 제거하지 않고 **일시적으로 동기화만 멈추고 싶을 때** 사용하세요.
 필드를 생략하거나 `.harness/sync.yml` 파일 자체가 없으면 기본값 `true`가 적용됩니다.
+
+## 동기화 브랜치 접두사 (`branch_prefix`)
+
+`branch_prefix`는 동기화 PR 브랜치의 접두사입니다. 기본값은 `harness-sync/`이며, 실제 동기화 브랜치는 `<branch_prefix><base_branch>` 형식입니다.
+
+예를 들어 `branch_prefix: update/`, `base_branch: develop`이면 `update/develop` 브랜치에서 PR을 만듭니다.
+
+같은 동기화 브랜치의 PR이 이미 열려 있으면 새 동기화를 만들지 않고 건너뜁니다. 해당 PR을 머지하거나 닫은 뒤 다음 동기화 실행에서 다시 반영됩니다.
 
 ## 대상 브랜치 설정 (`base_branch`)
 
@@ -250,10 +266,14 @@ overrides:
   claude/skills/kotlin-spring-arch: false
   claude/skills/migration-guide: false
   claude/skills/database-schema: false
+  claude/skills/the-sdk: false
+  claude/skills/java-spring-arch: false
   codex/skills/kotest-guide: false
   codex/skills/kotlin-spring-arch: false
   codex/skills/migration-guide: false
   codex/skills/database-schema: false
+  codex/skills/the-sdk: false
+  codex/skills/java-spring-arch: false
   claude/hooks/dispatcher: true
   claude/settings: true
   claude/hooks/secret-guard: true
