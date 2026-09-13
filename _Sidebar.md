@@ -1,3 +1,8 @@
+## 웹 대시보드
+- [대시보드 열기](https://themoment-ai-harness-sync.vercel.app)
+- [[Dashboard-Guide]]
+- [[GitHub-App-Setup]]
+
 ## 설정
 - [[Home]]
 - [[Per-Repo-Config]]

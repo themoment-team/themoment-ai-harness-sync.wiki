@@ -2,6 +2,10 @@
 
 레포에 `.harness/sync.yml` 파일 하나를 추가하면 Claude, Codex, Gemini 설정이 자동으로 동기화됩니다.
 
+## 웹 대시보드
+
+[AI Harness 대시보드](https://themoment-ai-harness-sync.vercel.app)에서 GitHub App이 설치된 레포의 동기화 항목을 선택하고 설정 PR을 만들 수 있습니다. 사용 방법은 [[Dashboard-Guide]], 로그인과 권한 설정은 [[GitHub-App-Setup]]을 참고하세요.
+
 ## 빠른 시작
 
 ```yaml
@@ -17,6 +21,8 @@ groups:
 ## 문서
 
 ### 설정
+- [[GitHub-App-Setup]] — GitHub App 설치, 대시보드 로그인, 레포 접근 권한 설정
+- [[Dashboard-Guide]] — 동기화 항목 선택, 설정 PR 생성, 즉시 동기화 요청
 - [[Per-Repo-Config]] — 그룹 선택, 훅 활성화, 버전 고정 등 동기화 항목 제어
 
 ### 레퍼런스
