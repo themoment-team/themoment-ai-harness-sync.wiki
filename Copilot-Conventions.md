@@ -5,6 +5,8 @@
 > **참고**: `copilot-instructions.md`는 harness 동기화 대상이 아닙니다. 각 레포가 직접 작성·관리하세요. 아래는 작성 가이드입니다.  
 > ai-harness의 `.github/copilot-instructions.md`는 이 레포 자체를 위한 파일입니다.
 
+프로젝트 공통 규칙은 `AGENTS.md`에 정리하고, 이 파일에는 Copilot에 필요한 안내를 유지합니다. 같은 규칙을 두 곳에 관리한다면 내용이 충돌하지 않도록 확인하세요. `AGENTS.md`가 없는 경우에도 기존 지침 파일을 사용할 수 있습니다.
+
 ## 파일 위치
 
 ```
